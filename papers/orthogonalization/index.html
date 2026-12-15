@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps | Sixian Zeng</title>
+<meta name="description" content="In an isotropic curvature model, the penalty slope needed to make a polar update exactly optimal can grow exponentially even as the gap in one-step gain vanishes.">
+<meta name="author" content="Sixian Zeng">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="canonical" href="https://tianmuliangfeng.github.io/papers/orthogonalization/">
+<link rel="alternate" hreflang="en" href="https://tianmuliangfeng.github.io/papers/orthogonalization/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/orthogonalization/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/orthogonalization/">
+<meta property="og:title" content="Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps | Sixian Zeng">
+<meta property="og:description" content="In an isotropic curvature model, the penalty slope needed to make a polar update exactly optimal can grow exponentially even as the gap in one-step gain vanishes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tianmuliangfeng.github.io/papers/orthogonalization/">
+<meta name="citation_title" content="Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps">
+<meta name="citation_author" content="Sixian Zeng">
+<meta name="citation_publication_date" content="2026/11/26">
+<meta name="citation_pdf_url" content="https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_arxiv_id" content="2611.35745">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "sameAs": ["https://github.com/tianmuliangfeng"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/orthogonalization/", "description": "In an isotropic curvature model, the penalty slope needed to make a polar update exactly optimal can grow exponentially even as the gap in one-step gain vanishes.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2611.35745", "datePublished": "2026-11-26"}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+<div class="frame bar">
+  <a class="brand" href="../../index.html" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
+  <nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#papers" aria-current="location">Papers</a><a href="../../index.html#education">Education</a></nav>
+  <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+</div>
+</header>
+<main class="frame" id="main">
+
+<div class="reading orthogonalization">
+<a class="back" href="../../index.html#orthogonalization"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
+<article>
+  <div class="meta"><span>Optimization</span><span>arXiv · 2026</span></div>
+  <h1 lang="en">Gradient Orthogonalization: Optimality Thresholds and <span class="unit">One-Step</span> Gain Gaps</h1>
+  <div class="byline"><a href="../../index.html">Sixian Zeng</a><span>51 pages</span></div>
+  <div class="actions"><a href="orthogonalization.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF</a>
+<a href="https://arxiv.org/abs/2611.35745">arXiv<svg class="icon i-upRight" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a class="cite" data-source="ref-orthogonalization" href="orthogonalization.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-orthogonalization">@misc{zeng2026gradient,
+  author = {Zeng, Sixian},
+  title = {{Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps}},
+  year = {2026},
+  eprint = {2611.35745},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2611.35745}
+}
+</template>
+  <h2>Abstract</h2>
+  <p>Giving every singular direction of a matrix gradient the same step length raises two questions. How steep must a displacement penalty be for this update to be exactly optimal, and how much one-step gain does it forgo at a specified penalty? We study these questions in the isotropic curvature model of Su and its random-radius extension by Xu. For uniform unit-sphere inputs and zero left slope at a kink, the least right slope, divided by the gradient nuclear norm, is within universal factors of <span class="math">(1 + ‖<i>T</i> − <i>I</i>‖<sub>F</sub>)/√(det <i>T</i>)</span>, where the eigenvalues of <i>T</i> are the gradient singular values divided by their mean. One exponentially weak direction can force an exponential threshold even though the gain lost at a slope equal to the input width tends to zero. For a fixed number of nonuniform macroscopic spectral blocks, we construct thin-shell and Gaussian inputs with matching radial means and variances. The shell gap vanishes at a finite critical exponential slope rate. The Gaussian gap stays positive at every finite rate. Finally, in frozen checkpoints of three language-model training runs, rotating an update changed its measured loss cost while preserving every input displacement length. The model thus quantifies the effect of imposing a common step length under a radial cost, while the measurements identify a contribution from output orientation in the tested layers.</p>
+  <figure><div class="picture"><img src="../../assets/orthogonalization.svg" alt="" width="260" height="160"></div>
+  <figcaption>The gradient on the left maps a circle to an ellipse. The polar update on the right illustrates the idea behind Muon. It preserves the singular directions and gives them equal step lengths.</figcaption></figure>
+</article></div>
+</main>
+<footer class="frame"><span>© 2026 Sixian Zeng</span><a href="#top">Back to top<svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></footer>
+<dialog aria-labelledby="cite-header">
+  <div class="dialog-heading"><h2 id="cite-header">BibTeX</h2>
+    <form method="dialog"><button aria-label="Close"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+  </div>
+  <pre tabindex="0"></pre>
+  <div class="controls"><a href="../../sixian-zeng.bib" download><svg class="icon i-get" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download .bib</a>
+    <button type="button" id="copy"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="13" rx="2"/><path d="M6 16H4q-2 0-2-2V4q0-2 2-2h9q2 0 2 2v2"/></svg><span aria-live="polite">Copy</span></button></div>
+</dialog>
+</body>
+</html>

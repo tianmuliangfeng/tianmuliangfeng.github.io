@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | 曾思贤</title>
+<meta name="description" content="先压缩信息，再确定舍入误差的尺度。此时只想知道两种量化方案中哪一种损失更低，也可能需要保留足以估计整条损失曲线的信息。">
+<meta name="author" content="Sixian Zeng">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="canonical" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
+<link rel="alternate" hreflang="en" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
+<meta property="og:title" content="When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | 曾思贤">
+<meta property="og:description" content="先压缩信息，再确定舍入误差的尺度。此时只想知道两种量化方案中哪一种损失更低，也可能需要保留足以估计整条损失曲线的信息。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "sameAs": ["https://github.com/tianmuliangfeng"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}, "alternateName": "曾思贤"}, "url": "https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html", "description": "先压缩信息，再确定舍入误差的尺度。此时只想知道两种量化方案中哪一种损失更低，也可能需要保留足以估计整条损失曲线的信息。", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到主要内容</a>
+<header>
+<div class="frame bar">
+  <a class="brand" href="../../zh.html" aria-label="天沐凉风，首页"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>天沐凉风</span></a>
+  <nav aria-label="主导航"><a href="../../zh.html#about">简介</a><a href="../../zh.html#papers" aria-current="location">论文</a><a href="../../zh.html#education">教育经历</a></nav>
+  <a class="language" href="index.html" lang="en" hreflang="en"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+</div>
+</header>
+<main class="frame" id="main">
+
+<div class="reading softmax-ranking">
+<a class="back" href="../../zh.html#softmax-ranking"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>全部论文</a>
+<article>
+  <div class="meta"><span>模型量化</span><span>手稿 · 2026</span></div>
+  <h1 lang="en">When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths</h1>
+  <div class="byline"><a href="../../zh.html">曾思贤</a><span>39 页</span></div>
+  <div class="actions"><a href="softmax-ranking.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF</a>
+<a class="cite" data-source="ref-softmax-ranking" href="softmax-ranking.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-softmax-ranking">@misc{zeng2026ranking,
+  author = {Zeng, Sixian},
+  title = {{When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths}},
+  year = {2026},
+  note = {Manuscript},
+  url = {https://tianmuliangfeng.github.io/papers/softmax-ranking/}
+}
+</template>
+  <h2>中文摘要</h2>
+  <p>要选出平均损失更小的方案，所需的信息量可能与估计一条损失曲线相同。本文比较 softmax 层的两种量化方案。每个文本位置都要在舍入误差的尺度确定之前，先发送一份摘要。如果其他位置能抵消任意局部得分，一份摘要无法区分的微小差异就能让平局变成一方严格胜出。因此，若决策规则在平局时必须放弃判断，它就需要足够的信息来控制这个差异。对于可独立变化的误差分布，本文分别对顺序线性测量和连续消息证明了相匹配的阶乘量级恢复误差上下界。在精确算术下，利用指数函数采样值构造的投影可以达到这一速率。给定预算上限，可以构造一个固定的分块量化矩阵，使该上限内的每一种预算都需要付出这一决策代价。另一个已知矩阵在各位置具有相同的公开信息，却无需传递任何消息。有限精度下，解码方法会影响结果。本文选取三个冻结模型各自的前六个测试片段，每个位置保存六个样本，在七个误差界下做事后比较。共 288 次比较，投影法有 76 次无法判断，跨误差界共用一组拟合系数时有 45 次，针对每个误差界重新拟合后只剩 2 次。</p><details><summary>英文原摘要</summary><p lang="en">Choosing the smaller of two average losses can require as much information as estimating a loss curve. We compare two ways to quantize a softmax layer. Each text position sends a summary before the scale of the rounding error is known. When other positions can offset any local score, a difference hidden by one summary can turn a tie into a strict preference. A rule that must abstain at ties then needs enough information to control that difference. For independently varying error distributions, we prove matching factorial bounds on recovery error for sequential linear measurements and continuous messages. A projection from exponential samples attains the rate in exact arithmetic. One fixed, block-quantized matrix realizes this decision cost at every budget up to a prescribed limit. A different known matrix with the same public fields at each position needs no message. At finite precision the decoder matters. On the first six test segments from each of three frozen models, we retrospectively compared decoders using seven error bounds and six samples per position. Projection left 76 of 288 comparisons unresolved. Using the same fit across bounds left 45. Refitting for each bound left two.</p></details>
+  <figure><div class="picture"><img src="../../assets/softmax-ranking.svg" alt="" width="260" height="160"></div>
+  <figcaption>在 GPT-2 Medium 的第 88 个片段上，随着误差尺度 t 增大，两种固定量化方案的平均损失差由正变负。图中每个点对应一个实测尺度，共 16 个。</figcaption></figure>
+</article></div>
+</main>
+<footer class="frame"><span>© 2026 曾思贤</span><a href="#top">回到顶部<svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></footer>
+<dialog aria-labelledby="cite-header">
+  <div class="dialog-heading"><h2 id="cite-header">BibTeX</h2>
+    <form method="dialog"><button aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+  </div>
+  <pre tabindex="0"></pre>
+  <div class="controls"><a href="../../sixian-zeng.bib" download><svg class="icon i-get" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>下载 .bib</a>
+    <button type="button" id="copy"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="13" rx="2"/><path d="M6 16H4q-2 0-2-2V4q0-2 2-2h9q2 0 2 2v2"/></svg><span aria-live="polite">复制</span></button></div>
+</dialog>
+</body>
+</html>
