@@ -155,9 +155,10 @@ nav a[aria-current]::after {content:""; position:absolute; bottom:-1px; backgrou
 .intro p+p {margin-top:12px}
 .intro p a {color:var(--ink); font-weight:500}
 .intro p a:hover,.paper h3 a:hover,.contact a:hover,.back:hover,footer a:hover,.allbib:hover,.actions a:hover,.actions button:hover,.expand a:hover,.byline a:hover,.controls a:hover,#education a:hover {text-decoration:underline; text-decoration-thickness:1px}
-.contact {font-size:15.5px; font-weight:500; flex-wrap:wrap; gap:8px 26px; margin-top:24px; color:var(--ink)}
-.contact a {gap:8px; min-height:30px}
-.contact .i-mail,.contact .i-github {width:19px; height:19px}
+.contact {font-size:15.5px; font-weight:500; flex-wrap:wrap; gap:8px 22px; margin-top:24px; color:var(--ink)}
+.profiles {display:flex; align-items:center; column-gap:inherit}
+.contact a {gap:8px; min-height:30px; white-space:nowrap}
+.contact .i-mail,.contact .i-github,.contact .i-scholar {width:19px; height:19px}
 .scene {max-width:104%; width:104%; height:auto; justify-self:center; display:block; user-select:none}
 .heading {justify-content:space-between; padding:0 0 17px; gap:12px; border-bottom:1px solid #d4d1dd}
 h2 {font-size:35px; letter-spacing:-.035em}
@@ -241,11 +242,13 @@ html:lang(zh) .reading p:lang(zh),html:lang(zh) .expand p {text-align:justify}
 html:lang(zh) .intro p {text-wrap:balance}
 .unit {white-space:nowrap}
 .reading h1 {text-wrap:balance}
+@media (max-width:1100px) {
+  .contact {font-size:14px; gap:6px 18px}
+}
 @media (max-width:1020px) {
   .frame {width:90%}
   .hero {grid-template-columns:1.38fr 1fr; gap:3%; padding:48px 0 54px}
   .intro p,html:lang(en) .intro p {font-size:17px}
-  .contact {font-size:14px; gap:6px 18px}
   .paper {grid-template-columns:190px 1fr; gap:26px}
   .paper h3 {font-size:23px; text-wrap:pretty}
   nav {gap:24px}
@@ -319,7 +322,7 @@ html:lang(zh) .intro p {text-wrap:balance}
 }
 @media (max-width:430px) {
   .contact {gap:5px 14px; font-size:13.5px}
-  .contact .i-mail,.contact .i-github {width:16px; height:16px}
+  .contact .i-mail,.contact .i-github,.contact .i-scholar {width:16px; height:16px}
   .contact .i-upRight {display:none}
   .language {padding-left:12px; margin-left:13px; gap:4px}
   nav {gap:16px}
