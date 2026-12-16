@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling | Sixian Zeng</title>
-<meta name="description" content="For the same answer probabilities, changing the sampling tree can lower the chance of a correct first draw yet improve the chance of success over many draws.">
+<meta name="description" content="Regrouping answers without changing their original probabilities can make the correct answer reachable on more questions while lowering single-draw accuracy.">
 <meta name="author" content="Sixian Zeng">
 <meta name="theme-color" content="#fdfcfa">
 <link rel="canonical" href="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/zh.html">
 <link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/">
 <meta property="og:title" content="Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling | Sixian Zeng">
-<meta property="og:description" content="For the same answer probabilities, changing the sampling tree can lower the chance of a correct first draw yet improve the chance of success over many draws.">
+<meta property="og:description" content="Regrouping answers without changing their original probabilities can make the correct answer reachable on more questions while lowering single-draw accuracy.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/">
 <meta name="citation_title" content="Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling">
@@ -21,7 +21,7 @@
 <meta name="citation_pdf_url" content="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/hierarchical-sampling.pdf">
 <meta name="citation_language" content="en">
 <meta name="citation_arxiv_id" content="2612.03769">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/", "description": "For the same answer probabilities, changing the sampling tree can lower the chance of a correct first draw yet improve the chance of success over many draws.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/hierarchical-sampling.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2612.03769", "datePublished": "2026-12-02"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/", "description": "Regrouping answers without changing their original probabilities can make the correct answer reachable on more questions while lowering single-draw accuracy.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/hierarchical-sampling.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2612.03769", "datePublished": "2026-12-02", "dateModified": "2026-12-16", "version": "2"}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
@@ -42,8 +42,8 @@
 <article>
   <div class="meta"><span>Sampling</span><span>arXiv · 2026</span></div>
   <h1 lang="en">Keeping More Answers Can Lower <span class="unit">Single-Draw</span> Accuracy in Hierarchical <span class="unit">Top-p</span> Sampling</h1>
-  <div class="byline"><a href="../../index.html">Sixian Zeng</a><span>18 pages</span></div>
-  <div class="actions"><a href="hierarchical-sampling.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF</a>
+  <div class="byline"><a href="../../index.html">Sixian Zeng</a><span>26 pages</span><span><time datetime="2026-12-16">Revised 16 Dec 2026</time></span></div>
+  <div class="actions"><a href="hierarchical-sampling.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF (v2)</a>
 <a href="https://arxiv.org/abs/2612.03769">arXiv<svg class="icon i-upRight" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <a class="cite" data-source="ref-hierarchical-sampling" href="hierarchical-sampling.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-hierarchical-sampling">@misc{zeng2026keeping,
   author = {Zeng, Sixian},
@@ -56,7 +56,7 @@
 }
 </template>
   <h2>Abstract</h2>
-  <p>In hierarchical top-<i>p</i> sampling, grouping the same <i>d</i> answers into different trees changes the draw distribution. For <span class="math"><i>p</i> &gt; 1 − 1/<i>d</i></span>, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy. The threshold is sharp for <i>d</i> ≥ 3. Count potential survivors through the first rank whose weight reaches a fraction <i>p</i> of the remaining mass. At <i>p</i> = .90, any menu size qualifies when at most nine answers can survive. In either regime, a tree that drops a survivor beats the chain on one draw but loses on all sufficiently large budgets for a gold answer sampled independently from the model. Averaged equally across the two four-choice benchmarks, the observed gold hit rate favored the controls at one draw and first favored the chain at three.</p>
+  <p>A language model assigns probabilities to a finite set of answers. If each branch carries the sum of its leaf probabilities, all trees give the same answer law before truncation. Which answers can still be drawn after applying top-<i>p</i> at every split? For <i>d</i> answers and <span class="math"><i>p</i> &gt; 1 − 1/<i>d</i></span>, a chain that separates the most probable remaining answer at each split keeps the union of all trees&#x27; supports. It also minimizes the chance of matching an independent answer from the model. Every tree that drops a chain survivor strictly improves this one-draw score but loses for all sufficiently large numbers of independent draws. The result extends to large menus under a condition on the probability tail. A Huffman tree attains the support union for every <span class="math"><i>p</i> &gt; 2/3</span>. Averaged equally over two four-choice tasks, the chain raised gold coverage by 0.88 to 6.36 percentage points against fitted and flat trees while lowering one-draw accuracy by 0.25 to 0.84 points. We observed the same tradeoff against domain and token groupings of 60 intent names. The chain lost the most probable token on 55 of 512 English sentence prefixes at <span class="math"><i>p</i> = .90</span>.</p>
   <figure><div class="picture"><img src="../../assets/hierarchical-sampling.svg" alt="" width="260" height="160"></div>
   <figcaption>Both trees start with the same four answer probabilities. At p = 0.90, changing the tree restores D’s chance from 0% to 8% while reducing A’s chance from 76.09% to 70%.</figcaption></figure>
 </article></div>
