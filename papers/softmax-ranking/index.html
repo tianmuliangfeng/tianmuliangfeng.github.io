@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | Sixian Zeng</title>
-<meta name="description" content="If the perturbation scale is chosen after compression, deciding which quantization scheme has lower loss can require as much information as recovering the loss curve.">
+<meta name="description" content="Sixian Zeng studies when ranking two softmax quantization schemes requires numerical recovery of the loss curve, with comparisons on three frozen language models.">
 <meta name="author" content="Sixian Zeng">
 <meta name="theme-color" content="#fdfcfa">
 <link rel="canonical" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
@@ -12,7 +12,8 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
 <link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
 <meta property="og:title" content="When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | Sixian Zeng">
-<meta property="og:description" content="If the perturbation scale is chosen after compression, deciding which quantization scheme has lower loss can require as much information as recovering the loss curve.">
+<meta property="og:site_name" content="Sixian Zeng">
+<meta property="og:description" content="Sixian Zeng studies when ranking two softmax quantization schemes requires numerical recovery of the loss curve, with comparisons on three frozen language models.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
 <meta name="citation_title" content="When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths">
@@ -20,7 +21,7 @@
 <meta name="citation_publication_date" content="2026">
 <meta name="citation_pdf_url" content="https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf">
 <meta name="citation_language" content="en">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/softmax-ranking/", "description": "If the perturbation scale is chosen after compression, deciding which quantization scheme has lower loss can require as much information as recovering the loss curve.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf", "encodingFormat": "application/pdf"}, "dateModified": "2026-12-16"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/softmax-ranking/", "description": "Sixian Zeng studies when ranking two softmax quantization schemes requires numerical recovery of the loss curve, with comparisons on three frozen language models.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf", "encodingFormat": "application/pdf"}, "dateModified": "2026-12-16"}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
@@ -29,19 +30,19 @@
 <a href="#main" class="skip">Skip to content</a>
 <header>
 <div class="frame bar">
-  <a class="brand" href="../../index.html" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
-  <nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#papers" aria-current="location">Papers</a><a href="../../index.html#education">Education</a></nav>
+  <a class="brand" href="../../" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
+  <nav aria-label="Main"><a href="../../#about">About</a><a href="../../#papers" aria-current="location">Papers</a><a href="../../#education">Education</a></nav>
   <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
 </div>
 </header>
 <main class="frame" id="main">
 
 <div class="reading softmax-ranking">
-<a class="back" href="../../index.html#softmax-ranking"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
+<a class="back" href="../../#softmax-ranking"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
 <article>
   <div class="meta"><span>Quantization</span><span>Manuscript · 2026</span></div>
   <h1 lang="en">When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths</h1>
-  <div class="byline"><a href="../../index.html">Sixian Zeng</a><span>39 pages</span><span><time datetime="2026-12-16">Revised 16 Dec 2026</time></span></div>
+  <div class="byline"><a href="../../">Sixian Zeng</a><span>39 pages</span><span><time datetime="2026-12-16">Revised 16 Dec 2026</time></span></div>
   <div class="actions"><a href="softmax-ranking.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF</a>
 <a class="cite" data-source="ref-softmax-ranking" href="softmax-ranking.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-softmax-ranking">@misc{zeng2026ranking,
   author = {Zeng, Sixian},

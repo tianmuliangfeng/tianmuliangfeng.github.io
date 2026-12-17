@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | 曾思贤</title>
-<meta name="description" content="先压缩数据，再选定扰动尺度。此时，判断哪种量化方案的损失更低，所需的信息量可能与恢复整条损失曲线相同。">
+<meta name="description" content="先压缩数据，再选定扰动尺度。此时比较两种 softmax 量化方案的损失，何时需要恢复损失曲线？曾思贤给出理论界，并在三个冻结的语言模型上进行验证。">
 <meta name="author" content="Sixian Zeng">
 <meta name="theme-color" content="#fdfcfa">
 <link rel="canonical" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
@@ -12,11 +12,12 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
 <link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/softmax-ranking/">
 <meta property="og:title" content="When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths | 曾思贤">
-<meta property="og:description" content="先压缩数据，再选定扰动尺度。此时，判断哪种量化方案的损失更低，所需的信息量可能与恢复整条损失曲线相同。">
+<meta property="og:site_name" content="Sixian Zeng">
+<meta property="og:description" content="先压缩数据，再选定扰动尺度。此时比较两种 softmax 量化方案的损失，何时需要恢复损失曲线？曾思贤给出理论界，并在三个冻结的语言模型上进行验证。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}, "alternateName": "曾思贤"}, "url": "https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html", "description": "先压缩数据，再选定扰动尺度。此时，判断哪种量化方案的损失更低，所需的信息量可能与恢复整条损失曲线相同。", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf", "encodingFormat": "application/pdf"}, "dateModified": "2026-12-16"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Does Ranking Require Numerical Recovery? Comparing Softmax Losses Along Fixed Quantization Paths", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}, "alternateName": "曾思贤"}, "url": "https://tianmuliangfeng.github.io/papers/softmax-ranking/zh.html", "description": "先压缩数据，再选定扰动尺度。此时比较两种 softmax 量化方案的损失，何时需要恢复损失曲线？曾思贤给出理论界，并在三个冻结的语言模型上进行验证。", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/softmax-ranking/softmax-ranking.pdf", "encodingFormat": "application/pdf"}, "dateModified": "2026-12-16"}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
@@ -27,7 +28,7 @@
 <div class="frame bar">
   <a class="brand" href="../../zh.html" aria-label="天沐凉风，首页"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>天沐凉风</span></a>
   <nav aria-label="主导航"><a href="../../zh.html#about">简介</a><a href="../../zh.html#papers" aria-current="location">论文</a><a href="../../zh.html#education">教育经历</a></nav>
-  <a class="language" href="index.html" lang="en" hreflang="en"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+  <a class="language" href="./" lang="en" hreflang="en"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
 </div>
 </header>
 <main class="frame" id="main">

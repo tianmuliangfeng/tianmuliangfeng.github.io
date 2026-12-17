@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps | Sixian Zeng</title>
-<meta name="description" content="Two losses can agree on every scaled orthogonal update. Allowing different step lengths across singular directions can reduce just one of them further.">
+<meta name="description" content="When is gradient orthogonalization optimal? Sixian Zeng studies one-step gain gaps for the equal steps used in Muon and measures directional curvature in GPT-2.">
 <meta name="author" content="Sixian Zeng">
 <meta name="theme-color" content="#fdfcfa">
 <link rel="canonical" href="https://tianmuliangfeng.github.io/papers/orthogonalization/">
@@ -12,7 +12,8 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/orthogonalization/zh.html">
 <link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/orthogonalization/">
 <meta property="og:title" content="Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps | Sixian Zeng">
-<meta property="og:description" content="Two losses can agree on every scaled orthogonal update. Allowing different step lengths across singular directions can reduce just one of them further.">
+<meta property="og:site_name" content="Sixian Zeng">
+<meta property="og:description" content="When is gradient orthogonalization optimal? Sixian Zeng studies one-step gain gaps for the equal steps used in Muon and measures directional curvature in GPT-2.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tianmuliangfeng.github.io/papers/orthogonalization/">
 <meta name="citation_title" content="Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps">
@@ -21,7 +22,7 @@
 <meta name="citation_pdf_url" content="https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.pdf">
 <meta name="citation_language" content="en">
 <meta name="citation_arxiv_id" content="2611.35745">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/orthogonalization/", "description": "Two losses can agree on every scaled orthogonal update. Allowing different step lengths across singular directions can reduce just one of them further.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2611.35745", "datePublished": "2026-11-26", "dateModified": "2026-12-16", "version": "2"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/orthogonalization/", "description": "When is gradient orthogonalization optimal? Sixian Zeng studies one-step gain gaps for the equal steps used in Muon and measures directional curvature in GPT-2.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2611.35745", "datePublished": "2026-11-26", "dateModified": "2026-12-16", "version": "2"}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
@@ -30,19 +31,19 @@
 <a href="#main" class="skip">Skip to content</a>
 <header>
 <div class="frame bar">
-  <a class="brand" href="../../index.html" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
-  <nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#papers" aria-current="location">Papers</a><a href="../../index.html#education">Education</a></nav>
+  <a class="brand" href="../../" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
+  <nav aria-label="Main"><a href="../../#about">About</a><a href="../../#papers" aria-current="location">Papers</a><a href="../../#education">Education</a></nav>
   <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
 </div>
 </header>
 <main class="frame" id="main">
 
 <div class="reading orthogonalization">
-<a class="back" href="../../index.html#orthogonalization"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
+<a class="back" href="../../#orthogonalization"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
 <article>
   <div class="meta"><span>Optimization</span><span>arXiv · 2026</span></div>
   <h1 lang="en">Gradient Orthogonalization: Optimality Thresholds and <span class="unit">One-Step</span> Gain Gaps</h1>
-  <div class="byline"><a href="../../index.html">Sixian Zeng</a><span>44 pages</span><span><time datetime="2026-12-16">Revised 16 Dec 2026</time></span></div>
+  <div class="byline"><a href="../../">Sixian Zeng</a><span>44 pages</span><span><time datetime="2026-12-16">Revised 16 Dec 2026</time></span></div>
   <div class="actions"><a href="orthogonalization.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF (v2)</a>
 <a href="https://arxiv.org/abs/2611.35745">arXiv<svg class="icon i-upRight" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <a class="cite" data-source="ref-orthogonalization" href="orthogonalization.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-orthogonalization">@misc{zeng2026gradient,

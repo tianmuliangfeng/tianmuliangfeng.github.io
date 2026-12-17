@@ -1,4 +1,12 @@
 "use strict";
+// Offline previews have no web server to serve a directory's default document.
+if (location.protocol === "file:") {
+  for (const link of document.querySelectorAll("a[href]")) {
+    const path = link.getAttribute("href");
+    if (path.startsWith("#") || link.protocol !== "file:" || !link.pathname.endsWith("/")) continue;
+    link.setAttribute("href", path.replace(/\/(?=#|$)/, "/index.html"));
+  }
+}
 // Each translation and each paper has a complete, directly linkable HTML document.
 const chinese = document.documentElement.lang.startsWith("zh");
 const language = document.querySelector(".language");
