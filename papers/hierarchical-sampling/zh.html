@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling | 曾思贤</title>
-<meta name="description" content="在分层 Top-p 采样中，按概率排序的链式树为什么能覆盖更多正确答案，却降低单次采样准确率？曾思贤比较了单次命中率与三次采样中至少命中一次的概率。">
+<meta name="description" content="在分层 Top-p 采样中，按概率排名对答案分组，可能降低单次采样的准确率，却提高三次采样中至少答对一次的概率。">
 <meta name="author" content="Sixian Zeng">
 <meta name="theme-color" content="#fdfcfa">
 <link rel="canonical" href="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/zh.html">
@@ -13,11 +13,11 @@
 <link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/">
 <meta property="og:title" content="Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling | 曾思贤">
 <meta property="og:site_name" content="Sixian Zeng">
-<meta property="og:description" content="在分层 Top-p 采样中，按概率排序的链式树为什么能覆盖更多正确答案，却降低单次采样准确率？曾思贤比较了单次命中率与三次采样中至少命中一次的概率。">
+<meta property="og:description" content="在分层 Top-p 采样中，按概率排名对答案分组，可能降低单次采样的准确率，却提高三次采样中至少答对一次的概率。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tianmuliangfeng.github.io/papers/hierarchical-sampling/zh.html">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}, "alternateName": "曾思贤"}, "url": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/zh.html", "description": "在分层 Top-p 采样中，按概率排序的链式树为什么能覆盖更多正确答案，却降低单次采样准确率？曾思贤比较了单次命中率与三次采样中至少命中一次的概率。", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/hierarchical-sampling.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2612.03769", "datePublished": "2026-12-02", "dateModified": "2026-12-16", "version": "2"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Keeping More Answers Can Lower Single-Draw Accuracy in Hierarchical Top-p Sampling", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}, "alternateName": "曾思贤"}, "url": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/zh.html", "description": "在分层 Top-p 采样中，按概率排名对答案分组，可能降低单次采样的准确率，却提高三次采样中至少答对一次的概率。", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/hierarchical-sampling/hierarchical-sampling.pdf", "encodingFormat": "application/pdf"}, "sameAs": "https://arxiv.org/abs/2612.03769", "datePublished": "2026-12-02", "dateModified": "2026-12-16", "version": "2"}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
 <script defer src="../../assets/site.js"></script>
