@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Limited Lookahead in Probability-Constrained Candidate Generation | Sixian Zeng</title>
+<meta name="description" content="How much does limited lookahead cost in constrained decoding? On binary trees, the cost of verifying candidates can grow exponentially relative to the optimum.">
+<meta name="keywords" content="Constrained decoding, Candidate generation, Online algorithms, Competitive analysis, Randomized pruning">
+<meta name="author" content="Sixian Zeng">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="canonical" href="https://tianmuliangfeng.github.io/papers/limited-lookahead/">
+<link rel="alternate" hreflang="en" href="https://tianmuliangfeng.github.io/papers/limited-lookahead/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tianmuliangfeng.github.io/papers/limited-lookahead/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://tianmuliangfeng.github.io/papers/limited-lookahead/">
+<meta property="og:title" content="The Cost of Limited Lookahead in Probability-Constrained Candidate Generation | Sixian Zeng">
+<meta property="og:site_name" content="Sixian Zeng">
+<meta property="og:description" content="How much does limited lookahead cost in constrained decoding? On binary trees, the cost of verifying candidates can grow exponentially relative to the optimum.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tianmuliangfeng.github.io/papers/limited-lookahead/">
+<meta name="citation_title" content="The Cost of Limited Lookahead in Probability-Constrained Candidate Generation">
+<meta name="citation_author" content="Sixian Zeng">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://tianmuliangfeng.github.io/papers/limited-lookahead/limited-lookahead.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Constrained decoding; Candidate generation; Online algorithms; Competitive analysis; Randomized pruning">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "The Cost of Limited Lookahead in Probability-Constrained Candidate Generation", "author": {"@type": "Person", "name": "Sixian Zeng", "url": "https://tianmuliangfeng.github.io/", "identifier": "https://orcid.org/0009-0003-3590-2362", "sameAs": ["https://github.com/tianmuliangfeng", "https://scholar.google.com/citations?user=5Eqk3egAAAAJ", "https://orcid.org/0009-0003-3590-2362"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Nanchang University"}}, "url": "https://tianmuliangfeng.github.io/papers/limited-lookahead/", "description": "How much does limited lookahead cost in constrained decoding? On binary trees, the cost of verifying candidates can grow exponentially relative to the optimum.", "inLanguage": "en", "encoding": {"@type": "MediaObject", "contentUrl": "https://tianmuliangfeng.github.io/papers/limited-lookahead/limited-lookahead.pdf", "encodingFormat": "application/pdf"}, "keywords": ["Constrained decoding", "Candidate generation", "Online algorithms", "Competitive analysis", "Randomized pruning"], "dateModified": "2026-12-20", "version": "1"}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+<div class="frame bar">
+  <a class="brand" href="../../" aria-label="tianmuliangfeng, home"><img src="../../assets/mark.svg" width="34" height="34" alt=""><span>tianmuliangfeng</span></a>
+  <nav aria-label="Main"><a href="../../#about">About</a><a href="../../#papers" aria-current="location">Papers</a><a href="../../#education">Education</a></nav>
+  <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+</div>
+</header>
+<main class="frame" id="main">
+
+<div class="reading limited-lookahead">
+<a class="back" href="../../#limited-lookahead"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M10 5l-7 7 7 7"/></svg>All papers</a>
+<article>
+  <div class="meta"><span>Decoding</span><span>Manuscript · 2026</span></div>
+  <h1 lang="en">The Cost of Limited Lookahead <span class="compound">in Probability-Constrained</span> Candidate Generation</h1>
+  <div class="byline"><a href="../../">Sixian Zeng</a><span>31 pages</span><span><time datetime="2026-12-20">20 Dec 2026</time></span></div>
+  <div class="actions"><a href="limited-lookahead.pdf"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></svg>PDF</a>
+<a class="cite" data-source="ref-limited-lookahead" href="limited-lookahead.bib"><svg class="icon i-braces" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7Q5 3 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 21 7 21H9M15 3H17Q19 3 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 21 17 21H15"/></svg>BibTeX</a></div><template id="ref-limited-lookahead">@misc{zeng2026lookahead,
+  author = {Zeng, Sixian},
+  title = {{The Cost of Limited Lookahead in Probability-Constrained Candidate Generation}},
+  year = {2026},
+  note = {Manuscript},
+  url = {https://tianmuliangfeng.github.io/papers/limited-lookahead/}
+}
+</template>
+  <h2>Abstract</h2>
+  <p>Pruning more branches early can leave more candidates to verify later. What does it cost to prune before seeing downstream probabilities? We compare expected list size with the full-information minimum for the same tree and guarantee. Reusing a random list for <i>B</i> draws with replacement can make repetitions too likely. Bounding each ordered tuple&#x27;s probability relative to independent unpruned draws is equivalent to bounding the <i>B</i>th moment of each answer&#x27;s probability amplification.</p><p>For probability-ranked prefixes on perfect binary trees, fix a child probability cap <span class="math">1/2 &lt; <i>μ</i> &lt; 1</span> and finite moment order <span class="math"><i>τ</i> ≥ 1</span>. With sublinear lookahead, the log minimax cost ratio grows linearly in height for <span class="math"><i>μ</i><sup><i>τ</i></sup> &gt; 1/2</span>, as its cube root at equality, and stays bounded for <span class="math"><i>μ</i><sup><i>τ</i></sup> &lt; 1/2</span>. We derive both leading constants. Stricter guarantees can reduce the relative value of foresight by forcing even informed policies to retain a constant fraction of leaves in expectation. With longer lookahead, equal hidden depths can yield different limiting log ratios per hidden level.</p><p>On 215 hotel dialogues under identical pair guarantees, sharing a list cut checks by 6.76% versus independent pruning but lowered two-draw hit probability by 0.33 percentage points.</p><div class="keywords"><strong>Keywords</strong> <span>Constrained decoding,</span> <span>Candidate generation,</span> <span>Online algorithms,</span> <span>Competitive analysis,</span> <span>Randomized pruning</span></div>
+  <figure><div class="picture"><img src="../../assets/limited-lookahead.svg" alt="The top row keeps one of two branches and three of four candidates. The bottom row keeps both branches and only the first and last candidates." width="260" height="160"></div>
+  <figcaption>Solid dots mark the branches kept on the left and the final candidates on the right. The 91% branch splits into 83%, 5% and 3%. No candidate may get more than 1/0.90 times its original probability. After cutting 9%, cutting another 3% would leave only 88%. Keeping both branches lets us keep just the 83% and 9% candidates, since 83/91 exceeds 90%.</figcaption></figure>
+</article></div>
+</main>
+<footer class="frame"><span>© 2026 Sixian Zeng</span><a href="#top">Back to top<svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></footer>
+<dialog aria-labelledby="cite-header">
+  <div class="dialog-heading"><h2 id="cite-header">BibTeX</h2>
+    <form method="dialog"><button aria-label="Close"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+  </div>
+  <pre tabindex="0"></pre>
+  <div class="controls"><a href="../../sixian-zeng.bib" download><svg class="icon i-get" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download .bib</a>
+    <button type="button" id="copy"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="13" rx="2"/><path d="M6 16H4q-2 0-2-2V4q0-2 2-2h9q2 0 2 2v2"/></svg><span aria-live="polite">Copy</span></button></div>
+</dialog>
+</body>
+</html>
