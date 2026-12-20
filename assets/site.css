@@ -182,6 +182,8 @@ h2 {font-size:35px; letter-spacing:-.035em}
 .paper h3 a:hover {color:var(--ink); text-underline-offset:4px}
 .paper-copy>p {color:var(--body); font-size:16px; line-height:1.58; margin-top:9px; text-wrap:pretty}
 .actions {margin-top:11px; flex-wrap:wrap; gap:5px 23px; color:var(--ink); font-size:14.5px; font-weight:550}
+/* Wrap paper resources and reading tools as units, even with larger system fonts. */
+.action-group {display:flex; flex:none; align-items:center; flex-wrap:wrap; max-width:100%; gap:inherit}
 .actions a,.actions button {min-height:30px; gap:6px}
 .actions .i-down {width:14px; height:14px; margin-left:-3px; transition:transform .2s ease}
 .disclose[aria-expanded=true] .i-down {transform:rotate(180deg)}
@@ -340,10 +342,9 @@ html:lang(zh) .intro p {text-wrap:balance}
   .actions {gap:2px 14px; font-size:13.5px}
   .actions a,.actions button {gap:4px}
 }
-/* Keep the five links together when a paper also has an arXiv entry. */
-@media (max-width:405px) {
-  .paper .actions:has(.i-upRight) {column-gap:10px}
-  .paper .actions .i-upRight {display:none}
+@media (max-width:420px) {
+  .paper .actions {column-gap:12px}
+  .paper .actions .i-abstract {display:none}
 }
 @media (max-width:375px) {
   .reading .byline {gap:8px; flex-wrap:wrap}
@@ -362,12 +363,15 @@ html:lang(zh) .intro p {text-wrap:balance}
   .paper .meta {display:block}
   .paper .meta span:first-child {display:block; margin-bottom:2px}
   .paper .meta span+span:before {display:none}
-  .paper .actions:has(.i-upRight) .i-abstract {display:none}
+}
+@media (max-width:374px) {
+  .paper .actions {column-gap:10px}
+  .paper .actions .i-braces {display:none}
 }
 @media (max-width:350px) {
-  .paper .actions {column-gap:9px}
-  .paper .actions:has(.i-upRight) {column-gap:8px}
-  .paper .actions:has(.i-upRight) .i-braces {display:none}
+  .paper .actions {flex-direction:column; align-items:flex-start; gap:0 20px; font-size:14px}
+  .paper .actions a,.paper .actions button {min-height:38px}
+  .paper .actions .i-abstract,.paper .actions .i-braces {display:block}
 }
 @media (prefers-reduced-motion:reduce) {
   * {transition:none!important}
