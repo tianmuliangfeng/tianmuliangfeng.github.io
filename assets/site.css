@@ -184,11 +184,11 @@ h2 {font-size:35px; letter-spacing:-.035em}
 .meta span:first-child {font-size:12px; color:var(--color); text-transform:uppercase; letter-spacing:.1em; font-weight:650}
 .meta span+span {display:flex; align-items:center; gap:13px}
 .meta span+span:before {content:""; width:1px; height:12px; background:#ccc9d2}
-.paper h3 {font-size:26px; letter-spacing:-.008em; line-height:1.19; text-wrap:balance}
+.paper h3 {font-size:26px; letter-spacing:-.008em; line-height:1.19}
 .paper h3 a:hover {color:var(--ink); text-underline-offset:4px}
 .paper-copy>p {color:var(--body); font-size:16px; line-height:1.58; margin-top:9px; text-wrap:pretty}
 .actions {margin-top:11px; flex-wrap:wrap; gap:5px 23px; color:var(--ink); font-size:14.5px; font-weight:550}
-/* Wrap paper resources and reading tools as units, even with larger system fonts. */
+/* Wrap long action rows between groups before splitting individual links. */
 .action-group {display:flex; flex:none; align-items:center; flex-wrap:wrap; max-width:100%; gap:inherit}
 .actions a,.actions button {min-height:30px; gap:6px}
 .actions .i-down {width:14px; height:14px; margin-left:-3px; transition:transform .2s ease}
@@ -207,21 +207,19 @@ h2 {font-size:35px; letter-spacing:-.035em}
 #education p+p {margin-top:0; color:var(--muted)}
 .cap {flex-shrink:0}
 .years {margin-left:auto; color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; white-space:nowrap}
-.intro p:lang(en), #education p:lang(en) {text-wrap:balance}
-.intro p a:not(.long-name) {white-space:nowrap}
+#education p,.keywords {text-wrap:pretty}
 footer {justify-content:space-between; border-top:1px solid var(--rule); margin-top:55px; padding:26px 0 36px; color:var(--muted); font-weight:400}
 footer a,.back {gap:6px; color:var(--ink)}
 .reading {max-width:800px; margin:0 auto; padding:36px 0 14px}
 .reading .back {margin-bottom:32px; width:max-content}
 .reading h1 {font-size:clamp(32px,3vw,42px); line-height:1.19; letter-spacing:-.032em; margin:12px 0 16px}
 .byline {gap:14px; font-size:16px; color:var(--ink); font-weight:500}
-.byline span {font-size:14px; color:var(--muted); padding-left:14px; border-left:1px solid var(--rule); line-height:1.1; font-weight:400}
+.byline span {text-wrap:pretty; font-size:14px; color:var(--muted); padding-left:14px; border-left:1px solid var(--rule); line-height:1.1; font-weight:400}
 .reading .actions {margin:12px 0 25px; padding-bottom:21px; border-bottom:1px solid var(--rule); font-size:15px}
 .reading h2 {font-size:28px; margin-bottom:10px}
 .reading p {font-size:17px; line-height:1.75; color:var(--body)}
 .reading p+p,.expand p+p {margin-top:.8em}
 .keywords {margin-top:18px; font-size:16px; line-height:1.65; color:var(--body)}
-.keywords span {display:inline-block; max-width:100%}
 .keywords strong {color:var(--color); margin-right:.38em}
 .reading figure {display:grid; grid-template-columns:255px auto; gap:30px; align-items:center; padding-top:28px; margin-top:28px; border-top:1px solid var(--rule)}
 figcaption {color:var(--body); font-size:16px}
@@ -242,7 +240,7 @@ pre {padding:17px; white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.5 v
 html:lang(zh) .intro h1,html:lang(zh) .brand span {font-weight:650}
 html:lang(zh) .brand span {letter-spacing:.04em}
 html:lang(zh) .intro h1 {font-size:clamp(50px,4.6vw,66px); letter-spacing:.03em; line-height:1.18}
-html:lang(zh) .intro p {line-height:1.93}
+html:lang(zh) .intro p {line-height:1.93; line-break:strict}
 html:lang(zh) h2,html:lang(zh) #education h3 {letter-spacing:.04em; font-weight:600}
 html:lang(en) .intro p {font-size:19px; line-height:1.55}
 html:lang(en) .paper-copy>p {font-size:17px; line-height:1.5}
@@ -252,12 +250,7 @@ html:lang(zh) h2 {font-size:29px}
 html:lang(zh) .paper-copy>p {line-height:1.8; text-align:justify; text-align-last:start; line-break:strict}
 html:lang(zh) .meta span:first-child {font-size:13px; letter-spacing:.03em}
 html:lang(zh) .reading p:lang(zh),html:lang(zh) .expand p {text-align:justify}
-html:lang(zh) .intro p {text-wrap:balance}
 .unit {white-space:nowrap}
-.reading h1 {text-wrap:balance}
-@media (min-width:681px) {
-  .limited-lookahead .compound {white-space:nowrap}
-}
 @media (max-width:1170px) {
   .contact {font-size:14px; gap:6px 18px}
 }
@@ -266,7 +259,7 @@ html:lang(zh) .intro p {text-wrap:balance}
   .hero {grid-template-columns:1.38fr 1fr; gap:3%; padding:48px 0 54px}
   .intro p,html:lang(en) .intro p {font-size:17px}
   .paper {grid-template-columns:190px 1fr; gap:26px}
-  .paper h3 {font-size:23px; text-wrap:pretty}
+  .paper h3 {font-size:23px}
   nav {gap:24px}
 }
 @media (max-width:800px) {
@@ -303,7 +296,7 @@ html:lang(zh) .intro p {text-wrap:balance}
   .allbib {font-size:13px; gap:5px; padding-bottom:1px}
   .paper {display:block; position:relative; padding:25px 0 23px}
   .paper .picture {float:right; width:clamp(88px,25vw,124px); padding:3px; border-radius:6px; margin:3px 0 8px 13px}
-  .paper h3 {font-size:21px; line-height:1.28; text-wrap:pretty}
+  .paper h3 {font-size:21px; line-height:1.28}
   .paper-copy>p {clear:both; line-height:1.6; margin-top:8px; font-size:15px}
   .meta {gap:10px; font-size:13px; flex-wrap:wrap; row-gap:2px}
   .meta span:first-child {font-size:11px; letter-spacing:.07em}
@@ -354,8 +347,8 @@ html:lang(zh) .intro p {text-wrap:balance}
 }
 @media (max-width:375px) {
   .reading .byline {gap:8px; flex-wrap:wrap}
-  .reading .byline span {padding-left:8px; white-space:nowrap}
-  .reading .byline a {white-space:nowrap}
+  .reading .byline span {padding-left:8px}
+  .reading .byline a,.reading .byline span:first-of-type {white-space:nowrap}
   .brand img {width:26px; height:26px}
   nav {gap:12px}
   nav,.language,.language:lang(zh) {font-size:13px}
