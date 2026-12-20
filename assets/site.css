@@ -336,12 +336,12 @@ html:lang(zh) .intro p {text-wrap:balance}
   .allbib {font-size:12px}
   h2,html:lang(zh) h2 {font-size:25px}
 }
-@media (max-width:440px) {
+@media (max-width:455px) {
   .actions {gap:2px 14px; font-size:13.5px}
   .actions a,.actions button {gap:4px}
 }
 /* Keep the five links together when a paper also has an arXiv entry. */
-@media (max-width:390px) {
+@media (max-width:405px) {
   .paper .actions:has(.i-upRight) {column-gap:10px}
   .paper .actions .i-upRight {display:none}
 }
@@ -362,12 +362,11 @@ html:lang(zh) .intro p {text-wrap:balance}
   .paper .meta {display:block}
   .paper .meta span:first-child {display:block; margin-bottom:2px}
   .paper .meta span+span:before {display:none}
-}
-@media (max-width:360px) {
   .paper .actions:has(.i-upRight) .i-abstract {display:none}
 }
-@media (max-width:345px) {
+@media (max-width:350px) {
   .paper .actions {column-gap:9px}
+  .paper .actions:has(.i-upRight) {column-gap:8px}
   .paper .actions:has(.i-upRight) .i-braces {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
